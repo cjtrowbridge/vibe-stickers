@@ -1,0 +1,14 @@
+/third_party/
+/config.local.yaml
+/output/
+__pycache__/
+.venv/
+/.agentic-pipelines/
+/api.yaml
+/state/
+/artifacts/
+/threads/
+/failures/
+/runs/
+/reports/
+*.rejected.*

@@ -1,0 +1,6 @@
+# Set this to the exact CUPS queue name from lpstat -p.
+printer: null
+# Keys and values are passed as individual lp -o key=value options.
+options:
+  print-scaling: none
+  # media: "your driver's stock identifier"

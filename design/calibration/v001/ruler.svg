@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="62mm" height="29mm" viewBox="0 0 62 29">
+  <rect width="62" height="29" fill="white"/>
+  <rect x="3" y="3" width="56" height="23" rx="2" fill="none" stroke="black" stroke-width=".4"/>
+  <g font-family="sans-serif" font-weight="bold">
+    <text x="6" y="10" font-size="4.7" letter-spacing=".2">VIBE</text>
+    <text x="56" y="10" text-anchor="end" font-size="3">TEST / 001</text>
+    <text x="31" y="23" text-anchor="middle" font-size="3.5">50 mm</text>
+  </g>
+  <path stroke="black" stroke-width=".45" d="M6 14H56 M6 13v6 M16 14v4 M26 14v4 M36 14v4 M46 14v4 M56 13v6"/>
+  <path stroke="black" stroke-width=".3" d="M11 14v2 M21 14v2 M31 14v2 M41 14v2 M51 14v2"/>
+</svg>

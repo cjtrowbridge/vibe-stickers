@@ -1,0 +1,4 @@
+# Deterministic host contract, read by scripts/stickers.py
+source: design
+output: output
+dimensions: [mm, cm, in, pt, px]

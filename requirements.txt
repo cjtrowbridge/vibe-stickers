@@ -1,0 +1,4 @@
+-r agentic-pipelines/requirements.txt
+CairoSVG>=2.8.2,<3
+defusedxml>=0.7,<1
+pypdf>=6,<8

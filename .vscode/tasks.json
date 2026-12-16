@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}" },
+  "tasks": [
+    {
+      "label": "Build sticker proofs",
+      "type": "process",
+      "command": "sh",
+      "args": ["scripts/run.sh", "build"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Print latest sticker proof",
+      "type": "process",
+      "command": "sh",
+      "args": ["scripts/run.sh", "print-latest"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Check sticker setup",
+      "type": "process",
+      "command": "python3",
+      "args": ["scripts/bootstrap.py", "--check"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Set up sticker workspace",
+      "type": "process",
+      "command": "python3",
+      "args": ["scripts/bootstrap.py"],
+      "problemMatcher": []
+    }
+  ]
+}
