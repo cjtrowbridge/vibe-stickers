@@ -1,35 +1,110 @@
 {
   "version": "2.0.0",
-  "options": { "cwd": "${workspaceFolder}" },
+  "options": {
+    "cwd": "${workspaceFolder}"
+  },
   "tasks": [
     {
       "label": "Build sticker proofs",
       "type": "process",
       "command": "sh",
-      "args": ["scripts/run.sh", "build"],
-      "group": { "kind": "build", "isDefault": true },
+      "args": [
+        "scripts/run.sh",
+        "build"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
       "problemMatcher": []
     },
     {
       "label": "Print latest sticker proof",
       "type": "process",
       "command": "sh",
-      "args": ["scripts/run.sh", "print-latest"],
+      "args": [
+        "scripts/run.sh",
+        "print-latest"
+      ],
       "problemMatcher": []
     },
     {
       "label": "Check sticker setup",
       "type": "process",
       "command": "python3",
-      "args": ["scripts/bootstrap.py", "--check"],
+      "args": [
+        "scripts/bootstrap.py",
+        "--check"
+      ],
       "problemMatcher": []
     },
     {
       "label": "Set up sticker workspace",
       "type": "process",
       "command": "python3",
-      "args": ["scripts/bootstrap.py"],
+      "args": [
+        "scripts/bootstrap.py"
+      ],
       "problemMatcher": []
+    },
+    {
+      "label": "Check latest proof and printer",
+      "type": "process",
+      "command": "sh",
+      "args": [
+        "scripts/run.sh",
+        "check-print"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Show print history",
+      "type": "process",
+      "command": "sh",
+      "args": [
+        "scripts/run.sh",
+        "print-history"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Resolve inspected print job",
+      "type": "process",
+      "command": "sh",
+      "args": [
+        "scripts/run.sh",
+        "resolve-print",
+        "${input:jobId}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Check QL-800 installation",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "scripts/bootstrap.py",
+        "--setup-ql",
+        "--check"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "Install QL-800 queue on Debian (administrator)",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "scripts/bootstrap.py",
+        "--setup-ql"
+      ],
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "jobId",
+      "type": "promptString",
+      "description": "Local job number after inspecting output and clearing pending jobs. This permits a future print."
     }
   ]
 }

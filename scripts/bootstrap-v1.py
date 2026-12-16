@@ -74,12 +74,17 @@ def main():
     os.chdir(ROOT)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--setup-ql", action="store_true",
+                        help="Configure a Debian USB QL-800 queue using sudo for system changes")
     args = parser.parse_args()
     checks = [
         ("Pinned framework", framework_ready, init_framework),
         ("Python packages and Cairo", dependencies_ready, install),
         ("Pre-commit hook", hook_ready, lambda: run(PYTHON, HOOK)),
     ]
+    if args.setup_ql:
+        import ql_setup
+        checks.extend(ql_setup.checks())
     failures = 0
     for name, probe, repair in checks:
         if failures and not args.check:
@@ -92,7 +97,7 @@ def main():
                 print("Setting up", name, flush=True)
                 repair()
                 ready = probe()
-        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        except (OSError, ValueError, subprocess.SubprocessError) as error:
             print(error)
             ready = False
         print("PASS" if ready else "FAIL", name, flush=True)

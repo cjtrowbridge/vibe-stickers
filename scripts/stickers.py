@@ -9,7 +9,6 @@ import json
 import math
 from pathlib import Path
 import re
-import subprocess
 import sys
 import tempfile
 import time
@@ -18,6 +17,11 @@ import cairosvg
 from defusedxml import ElementTree
 from pypdf import PdfReader
 import yaml
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts import printing
 
 POINTS = {"mm": 72 / 25.4, "cm": 72 / 2.54, "in": 72, "pt": 1, "px": 72 / 96}
 
@@ -134,7 +138,7 @@ def build(source, output, units, report):
     report.log(f"Built {count} of {len(files)} proofs", "success" if count else "no-op")
 
 
-def print_latest(source, output, units, report):
+def print_latest(source, output, units, report, dry_run=False):
     files = list(output.glob("*/*/*.pdf"))
     if not files:
         raise ValueError("No proofs found. Build sticker proofs first.")
@@ -146,44 +150,26 @@ def print_latest(source, output, units, report):
     stamp = local(Path("state") / relative.with_suffix(".sha256"))
     if not stamp.exists() or stamp.read_bytes() != signature(svg, pdf):
         raise ValueError("Proof is stale or modified. Rebuild and review before printing.")
-    check_pdf(pdf, size(svg, units))
-    config = Path("config.local.yaml")
-    if not config.exists():
-        raise ValueError("Copy config.sample.yaml to config.local.yaml and set printer")
-    try:
-        settings = yaml.safe_load(config.read_bytes())
-    except yaml.YAMLError:
-        raise ValueError("Invalid YAML in config.local.yaml") from None
-    if not isinstance(settings, dict):
-        raise ValueError("Expected a mapping in config.local.yaml")
-    printer = settings.get("printer")
-    if not isinstance(printer, str) or not re.fullmatch(r"[\w.][\w.-]*", printer):
-        raise ValueError("Set printer in config.local.yaml to a CUPS queue name")
-    options = settings.get("options", {})
-    if not isinstance(options, dict):
-        raise ValueError("Expected a mapping of CUPS options")
-    command = ["lp", "-d", printer]
-    for key, value in options.items():
-        if not isinstance(key, str) or not re.fullmatch(r"[\w.-]+", key):
-            raise ValueError("Invalid CUPS option name")
-        if not isinstance(value, (str, int, float)):
-            raise ValueError("Expected scalar CUPS option values")
-        command.extend(["-o", f"{key}={value}"])
-    report.log(f"Submitting {path} to the configured queue")
-    result = subprocess.run([*command, "-t", path.name, "-"], input=pdf)
-    if result.returncode:
-        raise ValueError(f"lp failed with exit code {result.returncode}")
-    report.log(f"Submitted {path}", "success")
+    points = size(svg, units)
+    check_pdf(pdf, points)
+    printing.submit(path, pdf, points, report, dry_run)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    actions = {"build": build, "print-latest": print_latest}
+    actions = ["build", "print-latest", "check-print", "print-history", "resolve-print"]
     parser.add_argument("action", choices=actions)
-    action = parser.parse_args().action
+    parser.add_argument("job", nargs="?", type=int)
+    args = parser.parse_args()
+    action = args.action
+    if (action == "resolve-print") != (args.job is not None):
+        parser.error("Only resolve-print requires a local job number")
     report = Report(action)
     try:
         report.log(f"Starting {action}")
+        if action in ("print-history", "resolve-print"):
+            printing.review(report, args.job)
+            return 0
         contract = yaml.safe_load(Path("pipeline.yaml").read_bytes())
         source = local(Path(contract["source"]))
         output = local(Path(contract["output"]))
@@ -191,7 +177,10 @@ def main():
             raise ValueError("Use separate top-level source and output directories")
         if not source.is_dir():
             raise ValueError(f"Missing {source} directory")
-        actions[action](source, output, contract["dimensions"], report)
+        if action == "build":
+            build(source, output, contract["dimensions"], report)
+        else:
+            print_latest(source, output, contract["dimensions"], report, action == "check-print")
         return 0
     except KeyboardInterrupt:
         report.log("Interrupted. Check the queue before repeating a print.", "interrupted")

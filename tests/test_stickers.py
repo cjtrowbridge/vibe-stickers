@@ -30,10 +30,11 @@ class PipelineTest(unittest.TestCase):
         self.source.write_bytes(self.art)
         self.config = Path("config.local.yaml")
         self.config.write_text("printer: Test-1\noptions: {media: Stock, print-scaling: none}")
-        spool = patch("scripts.stickers.subprocess.run")
+        spool = patch("scripts.printing.subprocess.run")
         self.lp = spool.start()
         self.addCleanup(spool.stop)
         self.lp.return_value.returncode = 0
+        self.lp.return_value.stdout = b"request id is Test-1-128 (1 file)"
 
     def action(self, name="build"):
         with patch.object(sys, "argv", ["stickers.py", name]):
@@ -57,9 +58,11 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(self.target.stat().st_mtime_ns, before)
         self.lp.assert_not_called()
         self.assertEqual(self.action("print-latest"), 0)
-        self.lp.assert_called_once_with(
-            ["lp", "-d", "Test-1", "-o", "media=Stock", "-o", "print-scaling=none",
-             "-t", "label.pdf", "-"], input=self.target.read_bytes())
+        self.lp.assert_called_once()
+        self.assertEqual(self.lp.call_args.args[0],
+            ["lp", "-d", "Test-1", "-n", "1", "-o", "media=Stock", "-o", "print-scaling=none",
+             "-t", "label.pdf", "-"])
+        self.assertEqual(self.lp.call_args.kwargs["input"], self.target.read_bytes())
 
     def test_invalid_revision_preserves_proof_and_blocks_print(self):
         self.assertEqual(self.action(), 0)
@@ -106,4 +109,8 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(command["command"], "sh scripts/run.sh build")
         commands = [[item["command"], *item["args"]] for item in tasks["tasks"]]
         self.assertIn(command["command"].split(), commands)
-        self.assertIn(["sh", "scripts/run.sh", "print-latest"], commands)
+        for action in ("print-latest", "check-print", "print-history"):
+            self.assertIn(["sh", "scripts/run.sh", action], commands)
+        self.assertIn(["sh", "scripts/run.sh", "resolve-print", "${input:jobId}"], commands)
+        self.assertIn(["python3", "scripts/bootstrap.py", "--setup-ql"], commands)
+        self.assertIn(["python3", "scripts/bootstrap.py", "--setup-ql", "--check"], commands)

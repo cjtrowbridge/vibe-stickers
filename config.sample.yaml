@@ -1,6 +1,11 @@
-# Set this to the exact CUPS queue name from lpstat -p.
+# Copy to config.local.yaml. Use cups for a PDF-capable queue.
+backend: cups
 printer: null
-# Keys and values are passed as individual lp -o key=value options.
 options:
   print-scaling: none
   # media: "your driver's stock identifier"
+
+# For a Debian QL-800 with 62 mm continuous tape, run
+# python3 scripts/bootstrap.py --setup-ql
+# Then set backend to ql-cups and printer to Vibe_QL800.
+# ql-usb is an explicit manual alternative after checking outstanding work.

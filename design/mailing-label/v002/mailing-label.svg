@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="62mm" height="38mm" viewBox="0 0 620 380">
+  <rect width="620" height="380" fill="white"/>
+  <g fill="black" font-weight="bold">
+    <g font-family="Liberation Mono, monospace" font-size="31">
+      <text x="28" y="48">From:</text>
+      <text x="28" y="265">To:</text>
+    </g>
+    <path d="M140 39H590 M103 256H590" stroke="black" stroke-width="3"/>
+    <g font-size="80">
+      <g font-family="Liberation Serif, serif">
+        <text x="29" y="125">The Church of</text>
+        <text x="29" y="198">the Broken God</text>
+      </g>
+      <text x="26" y="336" font-family="Liberation Sans, sans-serif">CJ Trowbridge</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="38mm" height="12mm" viewBox="0 0 380 120" role="img" aria-labelledby="name">
+  <title id="name">christmas tree</title>
+  <rect width="380" height="120" fill="white"/>
+  <!-- Custom condensed lowercase lettering. Baseline 86, x-height 64. -->
+  <defs>
+    <path id="c" d="M25 47H16V35Q16 30 12.5 30T9 35V73Q9 78 12.5 78T16 73V60H25V73Q25 87 12.5 87T0 73V35Q0 21 12.5 21T25 35Z"/>
+    <path id="h" d="M0 0H9V26Q12 21 17 21Q26 21 26 33V86H17V35Q17 30 13.5 30Q9 30 9 37V86H0Z"/>
+    <path id="r" d="M0 22H9V29Q11 21 18 21V33Q9 32 9 43V86H0Z"/>
+    <path id="i" d="M0 0H9V13H0ZM0 22H9V86H0Z"/>
+    <path id="s" d="M25 43H16V35Q16 30 12.5 30T9 35V39C9 49 25 52 25 67V73Q25 87 12.5 87T0 73V64H9V73Q9 78 12.5 78T16 73V69C16 58 0 55 0 41V35Q0 21 12.5 21T25 35Z"/>
+    <path id="t" d="M4 7H13V22H19V31H13V72Q13 78 19 77V86Q4 88 4 74V31H0V22H4Z"/>
+    <path id="m" d="M0 22H9V26Q12 21 17 21Q22 21 24 27Q27 21 33 21Q42 21 42 33V86H33V35Q33 30 29.5 30Q25.5 30 25.5 37V86H16.5V35Q16.5 30 13 30Q9 30 9 37V86H0Z"/>
+    <path id="a" fill-rule="evenodd" d="M1 43V35Q1 21 13.5 21T26 35V86H17V82Q14 87 9 87Q0 87 0 75V65Q0 55 9 50L17 45V35Q17 30 13.5 30T10 35V43ZM17 55L13 58Q9 61 9 66V73Q9 78 12.5 78Q17 78 17 71Z"/>
+    <path id="e" fill-rule="evenodd" d="M26 58H9V73Q9 78 13 78T17 73V65H26V73Q26 87 13 87T0 73V35Q0 21 13 21T26 35ZM9 50H17V35Q17 30 13 30T9 35Z"/>
+  </defs>
+  <g transform="translate(13.84 13) scale(.96 1)">
+    <use xlink:href="#c"/>
+    <use xlink:href="#h" x="30"/>
+    <use xlink:href="#r" x="61"/>
+    <use xlink:href="#i" x="83"/>
+    <use xlink:href="#s" x="97"/>
+    <use xlink:href="#t" x="125"/>
+    <use xlink:href="#m" x="148"/>
+    <use xlink:href="#a" x="195"/>
+    <use xlink:href="#s" x="226"/>
+    <use xlink:href="#t" x="266"/>
+    <use xlink:href="#r" x="289"/>
+    <use xlink:href="#e" x="310"/>
+    <use xlink:href="#e" x="341"/>
+  </g>
+</svg>
